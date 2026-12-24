@@ -1,0 +1,20 @@
+rules:
+  - name: "mtls-admin-area"
+    statuses: [401, 403]
+    match_type: "prefix" # Default for paths in this rule
+    paths:
+      - path: "/admin"
+        skip_headers:
+          - "X-SSL-Client-Verify"
+      - path: "/internal/metrics"
+        match_type: "exact"
+        skip_headers:
+          - "X-SSL-Client-Verify"
+          - "Authorization"
+
+  - name: "public-probes"
+    statuses: [403, 404]
+    paths:
+      - "/.env"
+      - "/wp-login.php"
+

@@ -1,0 +1,20 @@
+# Report TLS connections that abort before completing handshake on SNIs
+# configured with `verify_client: STRICT` in sni.yaml (defaults to true).
+report_mtls_failures: true
+
+rules:
+  # Aggressive trap for scanners hitting unmapped FQDNs/paths (remap_required=1)
+  # or sending malformed HTTP requests. Any remap rule with @plugin=ats_blocklistd.so
+  # automatically overrides this rule for its mapped route.
+  - name: global-scanner-trap
+    match_type: prefix
+    paths:
+      - "/"
+    statuses:
+      - 400
+      - 401
+      - 403
+      - 404
+      - 405
+      - 421
+      - 444
